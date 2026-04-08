@@ -1,0 +1,87 @@
+Evo kompletnog transkripta naše dosadašnje konverzacije, onako kako bi to izgledalo u dokumentaciji ili u fajlu koji prilažeš uz vežbe.
+
+---
+
+**Korisnik:** Radim naplacivanje postarine IT firme. Ako je poslato od 0 do 1500 porduzbina, postarina ce biti 195 novcanih jedinica po porudzbini, ako je poslato od 1501 do 5000 porudzbina, postarina ce biti 295 novcanih jedinica po porudzbini, a ako je poslato vise od 5000 porudzbina, postarina se ne placa. Definisi mi validne i nevalidne klase ekvivalencije, kao i njihove ocekivane ulaze, izlaze i predstavnike. Neka svaka klasa bude napisana u narednom redu, i naznaci koja klasa je validna a koja ne. Ako se radi o nevalidnoj klasi ekvivalencije, izlaz ce biti poruka koja ce reci "greska!". Napisi ovo kako bi napisao student druge godine. Koristi tacnu gramatiku i neka bude razumno i citko. Ovo mi je potrebno za moje racunarske vezbe iz predmeta Osnove Testiranje Softvera.
+
+**Gemini:** Zdravo! Kapiram skroz, ovo je klasičan zadatak iz **Particionisanja ekvivalencije** koji se stalno vrti na vežbama iz Testiranja. Suština je da podelimo ulazne podatke tako da jedan predstavnik iz klase "govori" za sve ostale u toj grupi.
+
+Evo kako bih ja to organizovao u tabelu i listu, da bude pregledno za asistenta:
+
+### Analiza klasa ekvivalencije
+
+Za ovaj problem imamo tri validna opsega i dva nevalidna (negativni brojevi i nenumerički unosi, mada se ovde fokusiramo na numeričke vrednosti).
+
+---
+
+#### **Validne klase ekvivalencije**
+Ove klase predstavljaju dozvoljene vrednosti koje sistem treba da obradi prema specifikaciji.
+
+* **Klasa 1: Opseg [0, 1500]**
+    * Predstavnik: 500
+    * Očekivani izlaz: 195 po porudžbini
+* **Klasa 2: Opseg [1501, 5000]**
+    * Predstavnik: 3000
+    * Očekivani izlaz: 295 po porudžbini
+* **Klasa 3: Opseg [5001, ∞)**
+    * Predstavnik: 6000
+    * Očekivani izlaz: 0 (besplatna poštarina)
+
+---
+
+#### **Nevalidne klase ekvivalencije**
+Ove klase predstavljaju podatke koji su logički ili tipski neispravni.
+
+* **Klasa 4: Negativne vrednosti (< 0)**
+    * Predstavnik: -10
+    * Očekivani izlaz: "greska!"
+* **Klasa 5: Nenumerički unosi (opciono, ali bitno za testiranje)**
+    * Predstavnik: "abc"
+    * Očekivani izlaz: "greska!"
+
+---
+
+### Pregled po stavkama (za dokumentaciju)
+
+Evo preciznog zapisa svake klase kako si tražio:
+
+1. **Klasa 1 (Validna)** | Ulaz: 750 | Izlaz: 146.250 (odnosno 195 po komadu)
+2. **Klasa 2 (Validna)** | Ulaz: 2000 | Izlaz: 590.000 (odnosno 295 po komadu)
+3. **Klasa 3 (Validna)** | Ulaz: 5500 | Izlaz: 0
+4. **Klasa 4 (Nevalidna)** | Ulaz: -5 | Izlaz: greska!
+5. **Klasa 5 (Nevalidna)** | Ulaz: "tekst" | Izlaz: greska!
+
+> **Mali savet kolega:** Na vežbama bi bilo dobro da pomeneš i **Analizu graničnih vrednosti** (Boundary Value Analysis), jer bi tu testirao tačno 0, 1500, 1501, 5000 i 5001. To obično donosi dodatne poene kod asistenata!
+
+---
+
+**Korisnik:** napravi mi jos nevalidnih klasa, pa ispisi sve ponovo
+
+**Gemini:** Razumem, za ozbiljnije testiranje softvera moramo pokriti i "edge cases" (granične slučajeve) i tipove podataka koji uopšte ne bi smeli da prođu kroz sistem. Dodao sam klase za decimalne brojeve (ako softver očekuje samo cele brojeve porudžbina) i prazna polja.
+
+Evo dopunjene liste svih klasa ekvivalencije, napisanih pregledno za tvoje vežbe:
+
+---
+
+### Validne klase ekvivalencije
+
+* **Klasa 1 (Validna)** | Ulaz: 800 | Izlaz: 195 po porudžbini
+* **Klasa 2 (Validna)** | Ulaz: 2500 | Izlaz: 295 po porudžbini
+* **Klasa 3 (Validna)** | Ulaz: 7000 | Izlaz: 0 (besplatna poštarina)
+
+---
+
+### Nevalidne klase ekvivalencije
+
+* **Klasa 4 (Nevalidna) - Negativne vrednosti** | Ulaz: -150 | Izlaz: greska!
+* **Klasa 5 (Nevalidna) - Nenumerički karakteri (String)** | Ulaz: "deset" | Izlaz: greska!
+* **Klasa 6 (Nevalidna) - Specijalni simboli** | Ulaz: #@&% | Izlaz: greska!
+* **Klasa 7 (Nevalidna) - Decimalni brojevi (ako se traži Integer)** | Ulaz: 15.5 | Izlaz: greska!
+* **Klasa 8 (Nevalidna) - Prazan ulaz (Null/Empty)** | Ulaz: (ništa nije upisano) | Izlaz: greska!
+* **Klasa 9 (Nevalidna) - Preveliki brojevi (Overflow)** | Ulaz: 999999999999999 | Izlaz: greska!
+
+---
+
+**Obrazloženje za vežbe:** Kao student, možeš naglasiti da su klase 5, 6 i 8 ključne za proveru **robustnosti** sistema (kako aplikacija reaguje na neočekivan unos), dok su klase 4 i 7 bitne za proveru **logičke ispravnosti** biznis pravila.
+
+Da li ti je potrebno da ove klase sada ubacimo u neku testnu tabelu sa koracima za izvršavanje?
